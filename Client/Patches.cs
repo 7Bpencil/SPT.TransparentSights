@@ -5,22 +5,16 @@
 // LICENSE file in the root directory of this source tree.
 //
 
-using Diz.Skinning;
 using EFT;
 using EFT.Animations;
 using EFT.AssetsManager;
 using EFT.InventoryLogic;
 using EFT.Visual;
 using EFT.UI;
-using EFT.UI.WeaponModding;
 using EFT.Utilities;
 using SevenBoldPencil.Common;
-using System;
 using System.Reflection;
-using System.Threading;
-using System.Collections.Generic;
 using SPT.Reflection.Patching;
-using TMPro;
 using HarmonyLib;
 using UnityEngine;
 using FirearmController = EFT.Player.FirearmController;

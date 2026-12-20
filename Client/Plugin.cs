@@ -14,19 +14,13 @@ using EFT.CameraControl;
 using EFT.InventoryLogic;
 using EFT.Visual;
 using EFT.UI;
-using EFT.UI.WeaponModding;
-using Newtonsoft.Json;
 using SevenBoldPencil.Common;
 using System;
 using System.IO;
 using System.Reflection;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Networking;
-using UnityEngine.SceneManagement;
 using UnityStandardAssets.ImageEffects;
-using UnityEngine.Video;
 using BlurSampleCount = UnityStandardAssets.ImageEffects.DepthOfField.BlurSampleCount;
 
 namespace SevenBoldPencil.TransparentSights
@@ -218,9 +212,8 @@ namespace SevenBoldPencil.TransparentSights
 
         public Dictionary<string, ScopeTransparencyMode> LoadTransparentScopes(string filePath)
         {
-            if (SafeIO.ReadAllText(filePath).Ok(out var json, out var e))
+            if (SafeJson.ReadFile<Dictionary<string, ScopeTransparencyMode>>(filePath).Ok(out var result, out var e))
             {
-                var result = JsonConvert.DeserializeObject<Dictionary<string, ScopeTransparencyMode>>(json);
                 return result;
             }
             else
@@ -240,8 +233,7 @@ namespace SevenBoldPencil.TransparentSights
 
         public void SaveTransparentScopesToFile(string filePath, Dictionary<string, ScopeTransparencyMode> transparentScopes)
         {
-            var json = JsonConvert.SerializeObject(transparentScopes, Formatting.Indented);
-            SafeIO.WriteAllTextAsync(filePath, json);
+            SafeJson.WriteFileAsync(filePath, transparentScopes);
         }
 
 #if DEBUG
