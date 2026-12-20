@@ -913,7 +913,7 @@ namespace SevenBoldPencil.TransparentSights
             {
                 foreach (var patched in patchedRenderer.Patched)
                 {
-                    Destroy(patched);
+                    GameObject.Destroy(patched);
                 }
             }
 
