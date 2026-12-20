@@ -8,15 +8,20 @@
 
   <ItemGroup>
     <Reference Include="0Harmony" />
-    <Reference Include="spt-reflection" />
+    <Reference Include="SPTushonka.Reflection" />
     <Reference Include="Assembly-CSharp" />
     <Reference Include="Assembly-CSharp-firstpass" />
-    <Reference Include="BepInEx" />
+    <Reference Include="BepInEx.Core" />
+    <Reference Include="BepInEx.Unity.IL2CPP" />
+    <Reference Include="Diz.Binding" />
+    <Reference Include="Il2Cppmscorlib" />
+    <Reference Include="Il2CppInterop.Runtime" />
     <Reference Include="Newtonsoft.Json" />
     <Reference Include="Sirenix.Serialization" />
     <Reference Include="Unity.TextMeshPro" />
     <Reference Include="UnityEngine" />
     <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.UI" />
   </ItemGroup>
 
 </Project>

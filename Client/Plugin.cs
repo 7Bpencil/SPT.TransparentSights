@@ -8,12 +8,14 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using EFT;
 using EFT.AssetsManager;
 using EFT.CameraControl;
 using EFT.InventoryLogic;
 using EFT.Visual;
 using EFT.UI;
+using Il2CppInterop.Runtime.Injection;
 using SevenBoldPencil.Common;
 using System;
 using System.IO;
@@ -74,8 +76,13 @@ namespace SevenBoldPencil.TransparentSights
 		EnabledWithMount,
 	}
 
+    public class Runner : MonoBehaviour
+    {
+        public void Update() => Plugin.Instance.Update();
+    }
+
     [BepInPlugin("7Bpencil.TransparentSights", "7Bpencil.TransparentSights", "0.2.3")]
-    public class Plugin : BaseUnityPlugin
+    public class Plugin : BasePlugin
     {
         public static readonly int _Cull = Shader.PropertyToID("_Cull");
 
@@ -94,7 +101,8 @@ namespace SevenBoldPencil.TransparentSights
         public static ConfigEntry<float> DOF_maxBlurSize;
         public static ConfigEntry<float> DOF_maxBlurSize_optic;
 
-		public ManualLogSource LoggerInstance;
+		public ManualLogSource Logger;
+        public Runner Runner;
 
         private string ConfigPath;
         private Shader SightShader;
@@ -106,10 +114,11 @@ namespace SevenBoldPencil.TransparentSights
         private Option<CurrentAiming> CurrentAiming;
         private Option<double> LastSaveTime;
 
-        private void Awake()
+        public override void Load()
         {
             Instance = this;
-			LoggerInstance = Logger;
+			Logger = Log;
+            Runner = AddComponent<Runner>();
 
             var generalGroup = "General";
             MakeEntireWeaponTransparent = Config.Bind<bool>(generalGroup, "Make entire weapon transparent", false);
@@ -380,23 +389,23 @@ namespace SevenBoldPencil.TransparentSights
 
         public Option<DOFData> TryGetDOFData()
         {
-            var DOF = CameraManager.Instance._depthOfField;
+            // var DOF = CameraManager.Instance._depthOfField;
 
-            // for some reason DOF is sometimes null...
-            if (DOF)
-            {
-                var originalSettings = new SettingsDOF
-                (
-                    enabled: DOF.enabled,
-                    blurSampleCount: DOF.blurSampleCount,
-                    aperture: DOF.aperture,
-                    focalLength: DOF.focalLength,
-                    focalSize: DOF.focalSize,
-                    foregroundOverlap: DOF.foregroundOverlap,
-                    maxBlurSize: DOF.maxBlurSize
-                );
-                return new(new(DOF, originalSettings));
-            }
+            // // for some reason DOF is sometimes null...
+            // if (DOF)
+            // {
+            //     var originalSettings = new SettingsDOF
+            //     (
+            //         enabled: DOF.enabled,
+            //         blurSampleCount: DOF.blurSampleCount,
+            //         aperture: DOF.aperture,
+            //         focalLength: DOF.focalLength,
+            //         focalSize: DOF.focalSize,
+            //         foregroundOverlap: DOF.foregroundOverlap,
+            //         maxBlurSize: DOF.maxBlurSize
+            //     );
+            //     return new(new(DOF, originalSettings));
+            // }
 
             return default;
         }
@@ -626,7 +635,7 @@ namespace SevenBoldPencil.TransparentSights
 
             if (assetPoolObject is MagazineInHandsVisualController mag)
             {
-                var magazineInHandsVisual = new MagazineInHandsVisualController_Proxy(mag)._magazineInHandsVisual;
+                var magazineInHandsVisual = mag._magazineInHandsVisual;
                 if (magazineInHandsVisual is SpringMagazineVisual boxMagazine)
                 {
                     foreach (var bullet in boxMagazine._ammoPoolObjects)

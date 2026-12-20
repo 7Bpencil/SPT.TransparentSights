@@ -5,13 +5,25 @@
 // LICENSE file in the root directory of this source tree.
 //
 
-using Newtonsoft.Json;
 using System;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace SevenBoldPencil.Common
 {
 	public static class SafeJson
 	{
+		private static JsonSerializerOptions SerializerOptions = new()
+        {
+            IncludeFields = true,
+            IgnoreReadOnlyProperties = true,
+			WriteIndented = true,
+            Converters =
+            {
+                new JsonStringEnumConverter()
+            }
+        };
+
 		public static Result<T> ReadString<T>(string json)
 		{
 			if (string.IsNullOrWhiteSpace(json))
@@ -20,7 +32,7 @@ namespace SevenBoldPencil.Common
 			}
 			try
 			{
-                var jsonValue = JsonConvert.DeserializeObject<T>(json);
+                var jsonValue = JsonSerializer.Deserialize<T>(json, SerializerOptions);
 				return new(jsonValue);
 			}
 			catch (Exception e)
@@ -43,7 +55,7 @@ namespace SevenBoldPencil.Common
 
 		public static void WriteFileAsync<T>(string filePath, T jsonValue)
 		{
-            var json = JsonConvert.SerializeObject(jsonValue, Formatting.Indented);
+            var json = JsonSerializer.Serialize(jsonValue, SerializerOptions);
             SafeIO.WriteAllTextAsync(filePath, json);
 		}
 	}
