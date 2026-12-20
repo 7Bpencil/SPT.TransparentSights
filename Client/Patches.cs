@@ -58,7 +58,7 @@ namespace SevenBoldPencil.TransparentSights
         }
 
         [PatchPostfix]
-        public static void Postfix(ProceduralWeaponAnimation __instance, bool forced = false)
+        public static void Postfix(ProceduralWeaponAnimation __instance)
 		{
 			if (!__instance)
 			{

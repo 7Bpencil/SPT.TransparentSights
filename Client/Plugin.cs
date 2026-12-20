@@ -236,9 +236,6 @@ namespace SevenBoldPencil.TransparentSights
             SafeJson.WriteFileAsync(filePath, transparentScopes);
         }
 
-#if DEBUG
-        public bool IsFrozen;
-#endif
         public void Update()
         {
             // SaveLagTime and LastSaveTime are needed to not write to file
@@ -252,13 +249,6 @@ namespace SevenBoldPencil.TransparentSights
                     LastSaveTime = default;
                 }
             }
-#if DEBUG
-            if (Input.GetKeyDown(KeyCode.F13))
-            {
-                IsFrozen = !IsFrozen;
-                Time.timeScale = IsFrozen ? 0.01f : 1f;
-            }
-#endif
         }
 
         public static ScopeTransparencyMode GetNextScopeTransparencyMode(ScopeTransparencyMode value)
